@@ -1,0 +1,220 @@
+<h2>Ayush Asthana</h2>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(120deg, #ffffff 0%, #f4f6fa 100%);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+h2 {
+  margin-top: 40px;
+  color: #222;
+  text-shadow: 0 2px 12px #e0e0e0, 0 0px 24px #bdbdbd;
+}
+
+h3 {
+  color: #222;
+  text-shadow: 0 2px 12px #e0e0e0, 0 0px 24px #bdbdbd;
+}
+
+.calculator-container {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 32px 36px 28px 36px;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px 0 rgba(180, 180, 180, 0.18), 0 0 40px #e0e0e0;
+  margin-top: 24px;
+  display: inline-block;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid #e0e0e0;
+}
+
+#display {
+  width: 320px;
+  height: 48px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(240,240,240,0.8);
+  font-size: 28px;
+  text-align: right;
+  padding: 8px 16px;
+  box-shadow: 0 1px 8px #e0e0e0;
+  color: #222;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px #f4f6fa;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(5, 64px);
+  gap: 10px;
+}
+
+.button {
+  padding: 0;
+  height: 48px;
+  font-size: 20px;
+  border: none;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #f4f6fa 0%, #e0e0e0 100%);
+  color: #222;
+  cursor: pointer;
+  box-shadow: 0 2px 12px #e0e0e0, 0 0 16px #f4f6fa;
+  transition: background 0.2s, box-shadow 0.2s;
+  text-shadow: 0 0 8px #f4f6fa;
+}
+
+.button.operator {
+  background: linear-gradient(90deg, #bdbdbd 0%, #e0e0e0 100%);
+  color: #222;
+  text-shadow: 0 0 8px #f4f6fa;
+}
+
+.button.scientific {
+  background: linear-gradient(90deg, #eeeeee 0%, #f4f6fa 100%);
+  color: #222;
+  text-shadow: 0 0 8px #e0e0e0;
+}
+
+.button.equal {
+  background: linear-gradient(90deg, #bdbdbd 0%, #e0e0e0 100%);
+  color: #222;
+  grid-column: span 2;
+  text-shadow: 0 0 8px #f4f6fa;
+}
+
+.button.clear {
+  background: linear-gradient(90deg, #eeeeee 0%, #f4f6fa 100%);
+  color: #222;
+  text-shadow: 0 0 8px #e0e0e0;
+}
+
+.button:active {
+  filter: brightness(0.92);
+}
+
+.output-box {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 24px #e0e0e0, 0 0 32px #f4f6fa;
+  margin-top: 22px;
+  padding: 18px 28px;
+  min-width: 320px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-size: 24px;
+  color: #222;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px #f4f6fa, 0 0 24px #e0e0e0;
+  border: 1px solid #e0e0e0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+</style>
+
+<div class="calculator-container">
+  <h3>Scientific Calculator</h3>
+  <input type="text" id="display" readonly>
+  <div class="buttons">
+    <button class="button clear" onclick="clearDisplay()">C</button>
+    <button class="button" onclick="backspace()">&larr;</button>
+    <button class="button scientific" onclick="append('(')">(</button>
+    <button class="button scientific" onclick="append(')')">)</button>
+    <button class="button operator" onclick="append('/')">÷</button>
+
+    <button class="button scientific" onclick="append('sin(')">sin</button>
+    <button class="button scientific" onclick="append('cos(')">cos</button>
+    <button class="button scientific" onclick="append('tan(')">tan</button>
+    <button class="button scientific" onclick="append('log(')">log</button>
+    <button class="button operator" onclick="append('*')">×</button>
+
+    <button class="button" onclick="append('7')">7</button>
+    <button class="button" onclick="append('8')">8</button>
+    <button class="button" onclick="append('9')">9</button>
+    <button class="button scientific" onclick="append('^')">xʸ</button>
+    <button class="button operator" onclick="append('-')">−</button>
+
+    <button class="button" onclick="append('4')">4</button>
+    <button class="button" onclick="append('5')">5</button>
+    <button class="button" onclick="append('6')">6</button>
+    <button class="button scientific" onclick="append('sqrt(')">√</button>
+    <button class="button operator" onclick="append('+')">+</button>
+
+    <button class="button" onclick="append('1')">1</button>
+    <button class="button" onclick="append('2')">2</button>
+    <button class="button" onclick="append('3')">3</button>
+    <button class="button scientific" onclick="append('pi')">π</button>
+    <button class="button scientific" onclick="append('e')">e</button>
+
+    <button class="button" onclick="append('0')">0</button>
+    <button class="button" onclick="append('.')">.</button>
+    <button class="button scientific" onclick="append('abs(')">|x|</button>
+    <button class="button scientific" onclick="append('exp(')">exp</button>
+    <button class="button equal" onclick="calculate()" style="grid-column: span 2;">=</button>
+  </div>
+  <div class="output-box" id="result"></div>
+</div>
+
+<script>
+let display = document.getElementById('display');
+
+function append(val) {
+  display.value += val;
+  document.getElementById('result').innerText = '';
+}
+
+function clearDisplay() {
+  display.value = '';
+  document.getElementById('result').innerText = '';
+}
+
+function backspace() {
+  display.value = display.value.slice(0, -1);
+}
+
+function calculate() {
+  let expr = display.value
+    .replace(/÷/g, '/')
+    .replace(/×/g, '*')
+    .replace(/π/g, 'Math.PI')
+    .replace(/e/g, 'Math.E')
+    .replace(/sqrt\(/g, 'Math.sqrt(')
+    .replace(/abs\(/g, 'Math.abs(')
+    .replace(/exp\(/g, 'Math.exp(')
+    .replace(/log\(/g, 'Math.log10(')
+    .replace(/sin\(/g, 'Math.sin(')
+    .replace(/cos\(/g, 'Math.cos(')
+    .replace(/tan\(/g, 'Math.tan(')
+    .replace(/(\d+)\^(\d+)/g, 'Math.pow($1,$2)');
+
+  // Replace ^ operator for more complex expressions
+  expr = expr.replace(/([0-9.]+)\^([0-9.]+)/g, 'Math.pow($1,$2)');
+
+  // For xʸ with parenthesis, e.g., (2+3)^2
+  expr = expr.replace(/([^)]+)\^([^)]+)/g, function(_, base, exp) {
+    return 'Math.pow(' + base + ',' + exp + ')';
+  });
+
+  try {
+    // eslint-disable-next-line no-eval
+    let result = eval(expr);
+    if (typeof result === 'number' && !isNaN(result) && isFinite(result)) {
+      document.getElementById('result').innerText = '= ' + result;
+    } else {
+      document.getElementById('result').innerText = 'Error';
+    }
+  } catch (e) {
+    document.getElementById('result').innerText = 'Error';
+  }
+}
+</script>
